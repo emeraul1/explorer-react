@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/country/:code",
+      "destination": "/index.html"
+    }
+  ]
+}
