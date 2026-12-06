@@ -212,6 +212,23 @@ La compilación se completó correctamente y el análisis no presentó errores n
 Separé el código de las páginas de inicio y detalle con `React.lazy` y usé `Suspense` para mostrar un indicador mientras se descarga cada página. En Network confirmé que el archivo del detalle se solicitó al abrir Afganistán desde el listado. En Lighthouse, el rendimiento general se mantuvo en 92 puntos. La segunda medición registró mejores tiempos de FCP, LCP y Speed Index, mientras que el CLS aumentó de 0,088 a 0,156. Los informes también muestran que el servidor respondió más rápido en la segunda corrida, así que la carga diferida por sí sola no explica toda la mejora de tiempos. El siguiente paso es investigar los desplazamientos que aparecen cuando se carga el listado.
 
 
+## Auditoría S37 · Optimización de imágenes
+
+Evalué el [inicio de Explorer App](https://explorer-react-one.vercel.app/) el 6 de diciembre de 2026 con Lighthouse 13.5.0, en modo Navigation, perfil Mobile y con la misma configuración de red simulada en ambas mediciones.
+
+| Métrica | Antes | Después |
+|---|---:|---:|
+| Rendimiento | 97/100 | 97/100 |
+| LCP | 1,5 s | 1,4 s |
+| CLS | 0,099 | 0,099 |
+
+En el [commit `a6e360f`](https://github.com/emeraul1/explorer-react/commit/a6e360f) configuré la carga inmediata para las banderas de las primeras cuatro tarjetas y la del detalle. Las demás siguen con carga diferida. Las tarjetas conservan la proporción 3:2 para reservar espacio mientras carga la imagen.
+
+Como comparación de formatos, convertí la captura del listado de PNG (114 957 bytes) a [WebP](./docs/auditoria-s37/home.webp) (61 328 bytes). La reducción fue del **46,7 %**. El WebP se guardó como evidencia del ejercicio y queda fuera de la interfaz que se midió.
+
+Omití `preload` porque Lighthouse identificó como LCP el párrafo de «Acerca de Explorer App» en ambas mediciones. La segunda corrida registró un LCP ligeramente menor, con el mismo puntaje de rendimiento y el mismo CLS.
+
+[Informe Lighthouse antes](./docs/auditoria-s37/lighthouse-antes.html) · [Informe Lighthouse después](./docs/auditoria-s37/lighthouse-despues.html)
 ## Autor
 
 Emerson Raúl Ventura Castillo
