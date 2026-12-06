@@ -37,3 +37,8 @@
   --font-country-name: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
   --font-page-title: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
 }
+
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid #1f1f1f;
+  outline-offset: 3px;
+}
