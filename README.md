@@ -176,6 +176,42 @@ La compilación se completó correctamente y el análisis no presentó errores n
 
 ![Resultado de Lighthouse en móvil](./public/capturas/lighthouse-mobile.png)
 
+## Auditoría S36 · Carga diferida de rutas
+
+- **Página evaluada:** [Inicio de Explorer App](https://explorer-react-one.vercel.app/)
+- **Fecha:** 6 de diciembre de 2026. Medición inicial a las 11:50 a. m. y medición posterior a las 12:22 p. m., hora de El Salvador.
+- **Configuración:** Lighthouse 13.5.0, Chrome 158, modo Navigation, perfil Desktop y limitación de red simulada.
+- **Cambio evaluado:** [commit `50fd504`](https://github.com/emeraul1/explorer-react/commit/50fd504). Se aplicó `React.lazy` a las páginas de inicio y detalle, con `Suspense` para mostrar un mensaje mientras se descarga el código de la ruta.
+
+| Indicador | Antes | Después | Interpretación |
+|---|---:|---:|---|
+| Rendimiento | 92 | 92 | Se mantuvo. |
+| Accesibilidad | 100 | 100 | Se mantuvo. |
+| Buenas prácticas | 100 | 100 | Se mantuvo. |
+| SEO | 91 | 91 | Se mantuvo. |
+| FCP | 0,6 s | 0,4 s | El primer contenido apareció antes. |
+| LCP | 1,2 s | 0,9 s | El elemento principal apareció antes. |
+| Speed Index | 1,8 s | 1,3 s | La página se completó visualmente más rápido. |
+| TBT | 0 ms | 0 ms | Lighthouse no registró tiempo de bloqueo en ambas corridas. |
+| CLS | 0,088 | 0,156 | Aumentó el desplazamiento visual. |
+
+### Hallazgos priorizados
+
+1. **Estabilidad visual.** En la segunda medición, Lighthouse registró desplazamientos en la sección «Acerca de» y en el pie de página. Es el primer punto que revisaría al cargar el listado.
+2. **Caché.** El informe posterior señala un ahorro potencial de 100 KiB al mejorar la duración de la caché. Queda pendiente revisar qué recursos lo originan.
+3. **JavaScript sin usar.** El informe inicial estimó un ahorro potencial de 21 KiB. La recomendación dejó de aparecer en la segunda medición.
+
+### Evidencias
+
+- [Informe Lighthouse antes](./docs/auditoria-s36/lighthouse-antes.html)
+- [Informe Lighthouse después](./docs/auditoria-s36/lighthouse-despues.html)
+
+
+### Conclusión
+
+Separé el código de las páginas de inicio y detalle con `React.lazy` y usé `Suspense` para mostrar un indicador mientras se descarga cada página. En Network confirmé que el archivo del detalle se solicitó al abrir Afganistán desde el listado. En Lighthouse, el rendimiento general se mantuvo en 92 puntos. La segunda medición registró mejores tiempos de FCP, LCP y Speed Index, mientras que el CLS aumentó de 0,088 a 0,156. Los informes también muestran que el servidor respondió más rápido en la segunda corrida, así que la carga diferida por sí sola no explica toda la mejora de tiempos. El siguiente paso es investigar los desplazamientos que aparecen cuando se carga el listado.
+
+
 ## Autor
 
 Emerson Raúl Ventura Castillo
