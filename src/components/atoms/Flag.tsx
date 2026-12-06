@@ -6,14 +6,15 @@ import { getFlagDescription } from "../../utils/format";
 interface FlagProps {
   country: Country;
   size?: "card" | "detail";
+  isInitiallyVisible?: boolean;
 }
 
 export function Flag({
   country,
   size = "card",
+  isInitiallyVisible = false,
 }: FlagProps): JSX.Element {
   const [imageError, setImageError] = useState(false);
-
   const isDetail = size === "detail";
 
   const imageClassName = isDetail
@@ -41,7 +42,7 @@ export function Flag({
       src={country.flag.url_svg}
       alt={getFlagDescription(country)}
       className={imageClassName}
-      loading="lazy"
+      loading={isDetail || isInitiallyVisible ? "eager" : "lazy"}
       onError={() => setImageError(true)}
     />
   );

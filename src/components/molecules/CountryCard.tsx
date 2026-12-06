@@ -1,26 +1,30 @@
-import type { JSX } from 'react';
-import type { Country } from '../../types/country';
-import { Flag } from '../atoms/Flag';
-import { Badge } from '../atoms/Badge';
-import {formatPopulation,getCapital,} from '../../utils/format';
+import type { JSX } from "react";
+import type { Country } from "../../types/country";
+import { Flag } from "../atoms/Flag";
+import { Badge } from "../atoms/Badge";
+import { formatPopulation, getCapital } from "../../utils/format";
 
 interface CountryCardProps {
   country: Country;
   onSelect: (code: string) => void;
+  isInitiallyVisible?: boolean;
 }
 
 export function CountryCard({
   country,
   onSelect,
+  isInitiallyVisible = false,
 }: CountryCardProps): JSX.Element {
   const capital = getCapital(country);
-  const hasDetail = /^[A-Z]{2}$/.test(
-    country.codes.alpha_2.trim(),
-  );
+  const hasDetail = /^[A-Z]{2}$/.test(country.codes.alpha_2.trim());
 
   return (
-   <article className="overflow-hidden rounded-2xl border border-black bg-white shadow-md transition-shadow hover:shadow-xl">
-      <Flag country={country} size="card" />
+    <article className="overflow-hidden rounded-2xl border border-black bg-white shadow-md transition-shadow hover:shadow-xl">
+      <Flag
+        country={country}
+        size="card"
+        isInitiallyVisible={isInitiallyVisible}
+      />
 
       <div className="p-5">
         <h2 className="font-primary text-xl font-bold text-neutral-900">
@@ -28,7 +32,7 @@ export function CountryCard({
         </h2>
 
         <p className="mt-5 text-base text-neutral-900">
-          <strong>Población:</strong>{' '}
+          <strong>Población:</strong>{" "}
           {formatPopulation(country.population)}
         </p>
 
@@ -42,18 +46,18 @@ export function CountryCard({
         </p>
 
         {hasDetail ? (
-        <button
-          type="button"
-          onClick={() => onSelect(country.codes.alpha_2)}
-          className="mt-7 rounded-full bg-accent px-10 py-3 text-lg font-bold text-white transition-colors hover:opacity-90"
-        >
-          Ver más
-        </button>
-      ) : (
-        <p className="mt-7 rounded-xl bg-neutral-100 px-4 py-3 text-sm text-neutral-600">
-          Detalles no disponibles para este país.
-        </p>
-      )}
+          <button
+            type="button"
+            onClick={() => onSelect(country.codes.alpha_2)}
+            className="mt-7 rounded-full bg-accent px-10 py-3 text-lg font-bold text-white transition-colors hover:opacity-90"
+          >
+            Ver más
+          </button>
+        ) : (
+          <p className="mt-7 rounded-xl bg-neutral-100 px-4 py-3 text-sm text-neutral-600">
+            Detalles no disponibles para este país.
+          </p>
+        )}
       </div>
     </article>
   );
