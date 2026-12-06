@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { JSX } from "react";
 import type { Country } from "../../types/country";
 import { Flag } from "../atoms/Flag";
@@ -10,7 +11,7 @@ interface CountryCardProps {
   isInitiallyVisible?: boolean;
 }
 
-export function CountryCard({
+export const CountryCard = memo(function CountryCard({
   country,
   onSelect,
   isInitiallyVisible = false,
@@ -61,4 +62,4 @@ export function CountryCard({
       </div>
     </article>
   );
-}
+});

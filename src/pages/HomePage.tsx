@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import type { JSX } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -24,10 +25,13 @@ export function HomePage(): JSX.Element {
     clearFilters,
   } = useSearch(countries);
 
-  function handleSelectCountry(code: string): void {
-    navigate(`/country/${code}`);
-  }
-
+  const handleSelectCountry = useCallback(
+    (code: string): void => {
+      navigate(`/country/${code}`);
+    },
+    [navigate],
+  );
+  
   return (
     <main
       id="inicio"
