@@ -21,6 +21,10 @@ Aplicación web desarrollada con React, TypeScript, Vite y Tailwind CSS v4. Perm
   - Ruta no encontrada.
 - Diseño adaptable para móvil y escritorio.
 
+## Alcance del listado
+
+El listado inicial carga hasta 100 registros de REST Countries. La búsqueda por nombre y el filtro por región se aplican a esos registros. La vista de detalle consulta el país por su código, por lo que una URL directa puede mostrar un país que no aparece en el listado inicial.
+
 ## Tecnologías
 
 - React
